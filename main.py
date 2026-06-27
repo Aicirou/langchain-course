@@ -8,7 +8,9 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_tavily import TavilySearch
+from langsmith import traceable
 
 
 class Source(BaseModel):
@@ -20,23 +22,25 @@ class Source(BaseModel):
 class AgentResponse(BaseModel):
     """Schema for agent response with answer and sources"""
 
-    answer: str = Field(description="Thr agent's answer to the query")
+    answer: str = Field(description="The agent's answer to the query")
     sources: List[Source] = Field(
         default_factory=list, description="List of sources used to generate the answer"
     )
 
 
-llm = ChatOpenAI(model="gpt-5")
+# llm = ChatOpenAI(model="gpt-5")
+llm = ChatOllama(model="minimax-m3:cloud")
 tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
 
+@traceable(name="langchain search-agent")
 def main():
     print("Hello from langchain-course!")
     result = agent.invoke(
         {
             "messages": HumanMessage(
-                content="search for 3 job postings for an ai engineer using langchain in the bay area on linkedin and list their details?"
+                content="search for 3 job postings for an ai engineer using langchain in the NCR India area on linkedin and list their details?"
             )
         }
     )
