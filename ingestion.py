@@ -10,7 +10,7 @@ load_dotenv()
 
 if __name__ == "__main__":
     print("Ingesting...")
-    loader = UnstructuredLoader(file_path="/Users/edenmarco/GithubProjects/langchain-course/mediumblog1.txt", chunking_strategy="basic", max_characters=1000000)
+    loader = UnstructuredLoader(file_path="C:\\Users\\loopback\\Desktop\\AI\\langchain-course\\mediumblog1.txt", chunking_strategy="basic", max_characters=1000000)
     document = loader.load()
 
     print("splitting...")
@@ -18,7 +18,7 @@ if __name__ == "__main__":
     texts = text_splitter.split_documents(document)
     print(f"created {len(texts)} chunks")
 
-    embeddings = OpenAIEmbeddings(openai_api_key=os.environ.get("OPENAI_API_KEY"))
+    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
     print("ingesting...")
     PineconeVectorStore.from_documents(
